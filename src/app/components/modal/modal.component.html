@@ -1,0 +1,23 @@
+
+<div class="modal-wrapper">
+ <section class="modal-controls">
+   <a class="album-control" [class.active]="newAlbumTabActive" (click)="selectNewAlbum()">CREATE NEW ALBUM</a>
+   <a class="album-control" [class.active]="existingTabActive" (click)="selectToExisting()">ADD TO EXISTING</a>
+ </section>
+ <input *ngIf="newAlbumTabActive" class="modal-input" type="text" placeholder="Enter title here" [(ngModel)]="albumName">
+ <section *ngIf="existingTabActive">
+   <ul class="album-list">
+     <li class="album-name" *ngFor="let album of albums | filter; trackBy: trackByAlbum">
+      <label (change)="selectExistingAlbum($event, album.id)">
+        <input type="checkbox" [value]="album.id" [checked]="selectedAlbum(album.id) === album.id">
+        <span *ngIf="selectedAlbum(album.id) === album.id" class="icon-checkmark"></span>
+        {{album.name}}
+      </label>
+    </li>
+   </ul>
+ </section>
+ <section class="modal-controls">
+   <button type="submit" class="modal-button" (click)="cancel()">CANCEL</button>
+   <button type="submit" class="modal-button-dark" [disabled]="isDisabled" (click)="save()">SAVE</button>
+ </section>
+</div>

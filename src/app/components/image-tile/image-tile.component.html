@@ -1,0 +1,10 @@
+<article class="image-tile-container">
+  <picture>
+    <a (click)="navigateToDetail()">
+      <source type="image/jpeg" [srcset]="image.url[0]">
+      <source type="image/webp" [srcset]="image.url[1]">
+      <img [src]="image.url[0]" alt="" alt="No image to display" loading="lazy">
+    </a>
+  </picture>
+  <button class="image-tile-button" (click)="addToAlbum()">Add To Album</button>
+</article>

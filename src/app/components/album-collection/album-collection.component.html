@@ -1,0 +1,21 @@
+<div class="album-collection-container">
+  <section class="album-collection-identity">
+    <h1 class="album-collection-title">{{albumTitle}}</h1>
+    <span class="album-collection-created">Date created: {{albumDateCreation}}</span>
+  </section>
+  <section class="album-collection-grid">
+    <article class="album-image-tile" *ngFor="let image of album.images">
+      <picture>
+        <source type="image/jpeg" [srcset]="image.url[0]">
+        <source type="image/webp" [srcset]="image.url[1]">
+        <img [src]="image.url[0]" alt="" alt="No image to display" loading="lazy">
+      </picture>
+      <button class="album-image-remove-button" (click)="removeFromCollection(image.id)">REMOVE</button>
+    </article>
+  </section>
+  <section class="album-collection-controls">
+    <button type="submit" class="button-light" (click)="back()">GO BACK</button>
+    <button type="submit" class="button-dark" (click)="save()">SAVE</button>
+  </section>
+</div>
+

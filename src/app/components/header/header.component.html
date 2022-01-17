@@ -1,0 +1,20 @@
+<header class="header-wrapper">
+  <div class="header-inner">
+    <a href="/" class="header-logo">
+      <img src="../.././../assets/logo.png" alt="valstock"/>
+    </a>
+    <div class="header-controls">
+      <div [hidden]="!isLoggedIn" class="header-dropdown">
+        <button class="header-albums-button" (click)="toggleDropdown()">MY ALBUMS</button>
+        <div class="header-dropdown-menu" [hidden]="!dropdownVisible">
+          <ul #dropdownList class="album-list">
+            <li class="album-name" *ngFor="let album of albums | filter; trackBy: trackByAlbum" (click)="navigateToAlbum(album.id)">
+              {{album.name}}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <button *ngIf="isLoggedIn" class="header-albums-button" type="submit" (click)="logout()">LOGOUT</button>
+    </div>
+  </div>
+</header>
