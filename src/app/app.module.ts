@@ -1,7 +1,7 @@
 import { AppRoutingModule } from './app-routing.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { BrowserModule } from '@angular/platform-browser';
-import { HttpClientModule } from "@angular/common/http";
+import { HttpClientModule } from '@angular/common/http';
 import { AuthGuard } from './guards/auth.guard';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgModule } from '@angular/core';
@@ -23,38 +23,33 @@ import { LoginPageComponent } from './pages/login-page/login-page.component';
 import { FilterPipe } from './shared/filter.pipe';
 import { NotificationService } from './services/notification.service';
 import { AlbumCollectionComponent } from './components/album-collection/album-collection.component';
+import { LocationStrategy, PathLocationStrategy } from '@angular/common';
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    HeaderComponent,
-    ImageTileComponent,
-    ModalComponent,
-    ImageDetailComponent,
-    AlbumPageComponent,
-    ImageDetailPageComponent,
-    ImageListPageComponent,
-    LoginComponent,
-    NotificationMessageComponent,
-    FooterComponent,
-    LoginPageComponent,
-    FilterPipe,
-    AlbumCollectionComponent
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    HttpClientModule,
-    BrowserAnimationsModule,
-    FormsModule,
-    ReactiveFormsModule
-  ],
-  providers: [
-    AlbumService,
-    AuthGuard,
-    UserAuthService,
-    NotificationService
-  ],
-  bootstrap: [AppComponent]
+    declarations: [
+        AppComponent,
+        HeaderComponent,
+        ImageTileComponent,
+        ModalComponent,
+        ImageDetailComponent,
+        AlbumPageComponent,
+        ImageDetailPageComponent,
+        ImageListPageComponent,
+        LoginComponent,
+        NotificationMessageComponent,
+        FooterComponent,
+        LoginPageComponent,
+        FilterPipe,
+        AlbumCollectionComponent,
+    ],
+    imports: [BrowserModule, AppRoutingModule, HttpClientModule, BrowserAnimationsModule, FormsModule, ReactiveFormsModule],
+    providers: [
+        AlbumService,
+        AuthGuard,
+        UserAuthService,
+        NotificationService,
+        { provide: LocationStrategy, useClass: PathLocationStrategy },
+    ],
+    bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

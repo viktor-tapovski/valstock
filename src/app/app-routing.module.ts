@@ -7,26 +7,24 @@ import { ImageDetailPageComponent } from './pages/image-detail-page/image-detail
 import { ImageListPageComponent } from './pages/image-list-page/image-list-page.component';
 
 const routes: Routes = [
-  { path: 'login', component: LoginComponent },
-  { path: '', component: ImageListPageComponent, canActivate: [AuthGuard] },
-  {
-    path: 'image-detail',
-    component: ImageDetailPageComponent,
-    children: [
-      { path: ':id', component: ImageDetailPageComponent }
-    ]
-  },
-  {
-    path: 'album',
-    component: AlbumPageComponent,
-    children: [
-      { path: ':id', component: AlbumPageComponent }
-    ]
-  },
+    { path: 'login', component: LoginComponent },
+    { path: '', component: ImageListPageComponent, canActivate: [AuthGuard] },
+    {
+        path: 'image-detail',
+        component: ImageDetailPageComponent,
+        children: [{ path: ':id', component: ImageDetailPageComponent }],
+    },
+    {
+        path: 'album',
+        component: AlbumPageComponent,
+        children: [{ path: ':id', component: AlbumPageComponent }],
+    },
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+    imports: [
+        RouterModule.forRoot(routes, { initialNavigation: 'disabled', relativeLinkResolution: 'legacy', anchorScrolling: 'enabled' }),
+    ],
+    exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
