@@ -18,13 +18,13 @@ export class AlbumCollectionComponent {
   }
 
   get albumDateCreation(): string {
-    const date = new Date(this.album.dateCreated);
+    const date = new Date(this.album?.dateCreated);
     const options = { month: 'long', day: 'numeric', year: 'numeric' };
     return date.toLocaleDateString('en-us', options as any);
   }
 
   removeFromCollection(imageId: string): void {
-    this.albumService.removeFromAlbum(this.album.id, imageId);
+    // this.albumService.removeFromAlbum(this.album.id, imageId);
   }
 
   back(): void {

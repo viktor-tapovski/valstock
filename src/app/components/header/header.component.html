@@ -5,14 +5,16 @@
     </a>
     <div class="header-controls">
       <div [hidden]="!isLoggedIn" class="header-dropdown">
-        <button class="header-albums-button" (click)="toggleDropdown()">MY ALBUMS</button>
-        <div class="header-dropdown-menu" [hidden]="!dropdownVisible">
-          <ul #dropdownList class="album-list">
-            <li class="album-name" *ngFor="let album of albums | filter; trackBy: trackByAlbum" (click)="navigateToAlbum(album.id)">
-              {{album.name}}
-            </li>
-          </ul>
-        </div>
+        <ng-container *ngIf="albums.length">
+          <button class="header-albums-button" (click)="toggleDropdown()">MY ALBUMS</button>
+          <div class="header-dropdown-menu" [hidden]="!dropdownVisible">
+            <ul #dropdownList class="album-list">
+              <li class="album-name" *ngFor="let album of albums | filter; trackBy: trackByAlbum" (click)="navigateToAlbum(album.id)">
+                {{album.name}}
+              </li>
+            </ul>
+          </div>
+        </ng-container>
       </div>
       <button *ngIf="isLoggedIn" class="header-albums-button" type="submit" (click)="logout()">LOGOUT</button>
     </div>

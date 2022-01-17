@@ -2,7 +2,7 @@
 <div class="modal-wrapper">
  <section class="modal-controls">
    <a class="album-control" [class.active]="newAlbumTabActive" (click)="selectNewAlbum()">CREATE NEW ALBUM</a>
-   <a class="album-control" [class.active]="existingTabActive" (click)="selectToExisting()">ADD TO EXISTING</a>
+   <a class="album-control" [class.active]="existingTabActive" [class.disabled]="isTabDisabled" (click)="selectToExisting()">ADD TO EXISTING</a>
  </section>
  <input *ngIf="newAlbumTabActive" class="modal-input" type="text" placeholder="Enter title here" [(ngModel)]="albumName">
  <section *ngIf="existingTabActive">

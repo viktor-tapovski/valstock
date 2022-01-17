@@ -58,11 +58,16 @@
     font-size: $font-size-14;
     font-weight: $font-bold;
     color: $color-grey;
+    user-select: none;
     &:hover {
       cursor: pointer;
     }
     &.active {
       color: $color-black;
+    }
+    &.disabled {
+      cursor: not-allowed;
+      pointer-events: none;
     }
   }
   &-list {

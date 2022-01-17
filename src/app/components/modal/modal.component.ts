@@ -79,6 +79,7 @@ export class ModalComponent implements OnInit, OnDestroy {
     if (this.newAlbumTabActive) {
       this.albumService.createNewAlbum(this.albumName);
     }
+    setTimeout(() => this.cancel(), 300);
   }
 
   open(): void {
@@ -95,6 +96,10 @@ export class ModalComponent implements OnInit, OnDestroy {
 
   get albums(): Album[] {
     return this.albumService.getAllAlbums();
+  }
+
+  get isTabDisabled(): boolean {
+    return this.albums.length === 0;
   }
 
   get isDisabled(): boolean {
