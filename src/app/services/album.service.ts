@@ -37,9 +37,9 @@ export class AlbumService {
 
   removeFromAlbum(albumId: string, imageId: string): void {
     const album = JSON.parse(localStorage.getItem(albumId)!) as Album;
-    const array = album.images.filter(image => image.id !== imageId);
+    const images = album.images.filter(image => image.id !== imageId);
 
-    localStorage.setItem(albumId, JSON.stringify(array));
+    localStorage.setItem(albumId, JSON.stringify(images));
     this.notificationService.showNotificationMessage(`Image removed from ${album.name}`, NotificationType.Warning);
   }
 

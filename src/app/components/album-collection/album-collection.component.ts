@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
+import { AlbumService } from 'src/app/services/album.service';
 import { Album } from 'src/app/shared/interfaces';
 
 @Component({
@@ -10,7 +11,7 @@ import { Album } from 'src/app/shared/interfaces';
 export class AlbumCollectionComponent {
   @Input() album: Album;
 
-  constructor(private router: Router) { }
+  constructor(private router: Router, private albumService: AlbumService) { }
 
   get albumTitle(): string {
     return this.album?.name;
@@ -22,7 +23,9 @@ export class AlbumCollectionComponent {
     return date.toLocaleDateString('en-us', options as any);
   }
 
-  removeFromCollection(imageId: string): void {}
+  removeFromCollection(imageId: string): void {
+    this.albumService.removeFromAlbum(this.album.id, imageId);
+  }
 
   back(): void {
     this.router.navigateByUrl('/');
