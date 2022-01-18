@@ -23,7 +23,11 @@ const routes: Routes = [
 
 @NgModule({
     imports: [
-        RouterModule.forRoot(routes, { initialNavigation: 'disabled', relativeLinkResolution: 'legacy', anchorScrolling: 'enabled' }),
+        RouterModule.forRoot(routes, {
+            initialNavigation: 'disabled',
+            relativeLinkResolution: 'legacy',
+            onSameUrlNavigation: 'reload',
+        }),
     ],
     exports: [RouterModule],
 })

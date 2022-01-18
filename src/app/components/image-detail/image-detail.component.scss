@@ -1,122 +1,124 @@
 @import '../../../styles/variables';
 
 .image-detail-container {
-  margin: 60px 0;
+    margin: 60px 0;
 }
 
 .top-section {
-  grid-gap: 16px;
-  display: flex;
-  justify-content: center;
+    grid-gap: $base-size-x2;
+    display: flex;
+    justify-content: center;
 }
 
 .middle-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 30px auto;
-  &-image {
-    max-width: 800px;
-    width: auto;
-  }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px auto;
+    &-image {
+        max-width: 800px;
+        width: auto;
+    }
 }
 
 .bottom-section {
-  display: flex;
-  grid-row-gap: 16px;
-  flex-direction: column;
-  align-items: center;
+    display: flex;
+    grid-row-gap: $base-size-x2;
+    flex-direction: column;
+    align-items: center;
 }
 
 .description {
-  font-size: $font-size-14;
-  font-weight: $font-bold;
+    font-size: $font-size-14;
+    font-weight: $font-bold;
 }
 
 .author {
-  font-size: $font-size-32;
+    font-size: $font-size-32;
 }
 
 .date-uploaded {
-  font-size: $font-size-14;
-  font-weight: $font-light;
-  color: #9D9D9D;
+    font-size: $font-size-14;
+    font-weight: $font-light;
+    color: $color-grey;
 }
 
 .ghost-button {
-  background-color: $color-white;
-  border: 2px solid $color-black;
-  color: $color-black;
-  cursor: pointer;
-  display: block;
-  font-size: $font-size-14;
-  font-weight: $font-bold;
-  padding: 4px 15px;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: all ease .25s;
-  &:hover {
-    background-color: $color-black;
-    color: $color-white;
-  }
+    background-color: $color-white;
+    border: 2px solid $color-black;
+    color: $color-black;
+    cursor: pointer;
+    display: block;
+    font-family: $font;
+    font-size: $font-size-14;
+    font-weight: $font-bold;
+    padding: 4px 15px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all ease 0.25s;
+    &:hover {
+        background-color: $color-black;
+        color: $color-white;
+    }
 }
 
 .filled-button {
-  background-color: $color-black;
-  color: $color-white;
-  cursor: pointer;
-  display: block;
-  border: $color-black;
-  font-size: $font-size-14;
-  font-weight: $font-bold;
-  padding: 6px 17px;
-  text-transform: uppercase;
-  width: 140px;
-  &:hover {
-    background-color: rgb(43, 43, 43);
-  }
+    background-color: $color-black;
+    color: $color-white;
+    cursor: pointer;
+    display: block;
+    border: $color-black;
+    font-family: $font;
+    font-size: $font-size-14;
+    font-weight: $font-bold;
+    padding: 6px 17px;
+    text-transform: uppercase;
+    width: 140px;
+    &:hover {
+        background-color: rgb(43, 43, 43);
+    }
 }
 
 .image-size-dropdown {
-  position: relative;
+    position: relative;
 }
 
 .image-size-list {
-  background: $color-white;
-  border: 2px solid;
-  display: flex;
-  flex-direction: column;
-  margin-top: $base-size;
-  padding: $base-size-x2 0;
-  position: absolute;
-  row-gap: $base-size-x2;
-  text-align: center;
-  width: 140px;
-  &[hidden] {
-    display: none;
-  }
+    background: $color-white;
+    border: 2px solid;
+    display: flex;
+    flex-direction: column;
+    margin-top: $base-size;
+    padding: $base-size-x2 0;
+    position: absolute;
+    row-gap: $base-size-x2;
+    text-align: center;
+    width: 140px;
+    &[hidden] {
+        display: none;
+    }
 }
 
 .image-size-item {
-  color: $color-grey;
-  &:hover {
-    color: $color-black;
-  }
+    color: $color-grey;
+    &:hover {
+        color: $color-black;
+    }
 }
 
 .image-download-link {
-  color: inherit;
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
 }
 
 .image-size-title {
-  font-size: 10px;
-  color: inherit;
+    font-size: $font-size-10;
+    color: inherit;
 }
 
 .image-size-resolution {
-  font-size: $font-size-16;
-  color: inherit;
+    font-size: $font-size-16;
+    color: inherit;
 }

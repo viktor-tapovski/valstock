@@ -24,6 +24,7 @@ import { FilterPipe } from './shared/filter.pipe';
 import { NotificationService } from './services/notification.service';
 import { AlbumCollectionComponent } from './components/album-collection/album-collection.component';
 import { LocationStrategy, PathLocationStrategy } from '@angular/common';
+import { AlbumTileComponent } from './components/album-tile/album-tile.component';
 
 @NgModule({
     declarations: [
@@ -41,6 +42,7 @@ import { LocationStrategy, PathLocationStrategy } from '@angular/common';
         LoginPageComponent,
         FilterPipe,
         AlbumCollectionComponent,
+        AlbumTileComponent,
     ],
     imports: [BrowserModule, AppRoutingModule, HttpClientModule, BrowserAnimationsModule, FormsModule, ReactiveFormsModule],
     providers: [

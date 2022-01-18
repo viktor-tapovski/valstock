@@ -1,31 +1,31 @@
 @import '../../../styles/variables';
 
 .image-tile {
+    &-container {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        position: relative;
+        cursor: pointer;
 
-  &-container {
-    align-items: center;
-    display: flex;
-    justify-content: center;
-    position: relative;
-    cursor: pointer;
-
-    &:hover {
-      .image-tile-button {
-        display: block;
-      }
+        &:hover {
+            .image-tile-button {
+                display: block;
+            }
+        }
     }
-  }
 
-  &-button {
-    background-color: $color-black;
-    border: none;
-    bottom: 0;
-    color: $color-white;
-    display: none;
-    font-family: $font;
-    padding: 22px;
-    position: absolute;
-    text-transform: uppercase;
-    width: 100%;
-  }
+    &-button {
+        background-color: $color-black;
+        border: none;
+        bottom: 0;
+        color: $color-white;
+        display: none;
+        font-family: $font;
+        font-weight: $font-bold;
+        padding: $base-size-x3;
+        position: absolute;
+        text-transform: uppercase;
+        width: 100%;
+    }
 }
