@@ -1,107 +1,74 @@
-
 @import '../../../styles/variables';
 
 %button-style {
-  align-self: center;
-  border: 2px solid;
-  border-color: $color-black;
-  font-family: $font;
-  font-weight: $font-bold;
-  height: 30px;
-  margin: auto;
-  text-transform: uppercase;
-  transition: background-color ease .25s;
-  width: 140px;
-  &:hover {
-    opacity: 0.8;
-  }
+    align-self: center;
+    border: 2px solid;
+    border-color: $color-black;
+    font-family: $font;
+    font-weight: $font-bold;
+    height: 30px;
+    margin: auto;
+    text-transform: uppercase;
+    transition: background-color ease 0.25s;
+    width: 140px;
+    &:hover {
+        opacity: 0.8;
+    }
 }
 
 .album-collection {
-  &-container {
-    padding: 40px 0 70px;
-  }
-
-  &-identity {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    row-gap: 10px;
-    margin-bottom: $base-size-x3;
-  }
-
-  &-title {
-    font-size: $font-size-32;
-    color: $color-black;
-  }
-
-  &-created {
-    font-size: $font-size-14;
-    color: $color-grey;
-  }
-
-  &-grid {
-    display: grid;
-    columns: 3;
-    grid-template-columns: 220px 220px 220px;
-    gap: $base-size-x4;
-    align-items: center;
-    justify-content: center;
-  }
-
-  &-controls {
-    display: flex;
-    column-gap: $base-size-x2;
-    justify-content: center;
-    width: min-content;
-    margin: auto;
-    margin-top: 60px;
-  }
-}
-
-.album-image {
-  &-tile {
-    display: flex;
-    overflow: hidden;
-    width: 220px;
-    height: 220px;
-    margin: auto;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    &:hover {
-      .album-image-remove-button {
-        display: block;
-      }
+    &-container {
+        padding: 40px 0 70px;
     }
-  }
 
-  &-remove-button {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    border: none;
-    background: $color-orange;
-    color: $color-white;
-    font-weight: $font-semi-bold;
-    font-size: $font-size-14;
-    height: $base-size-x4;
-    font-family: $font;
-    display: none;
-  }
+    &-identity {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        row-gap: 10px;
+        margin-bottom: $base-size-x3;
+    }
+
+    &-title {
+        font-size: $font-size-32;
+        color: $color-black;
+    }
+
+    &-created {
+        font-size: $font-size-14;
+        color: $color-grey;
+    }
+
+    &-grid {
+        display: grid;
+        columns: 3;
+        grid-template-columns: 220px 220px 220px;
+        gap: $base-size-x4;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &-controls {
+        display: flex;
+        column-gap: $base-size-x2;
+        justify-content: center;
+        width: min-content;
+        margin: auto;
+        margin-top: 60px;
+    }
 }
 
 .button-light {
-  background-color: $color-white;
-  color: $color-black;
-  @extend %button-style;
+    background-color: $color-white;
+    color: $color-black;
+    @extend %button-style;
 }
 
 .button-dark {
-  background-color: $color-black;
-  color: $color-white;
-  @extend %button-style;
-  &:disabled {
-    cursor: not-allowed;
-  }
+    background-color: $color-black;
+    color: $color-white;
+    @extend %button-style;
+    &:disabled {
+        cursor: not-allowed;
+    }
 }

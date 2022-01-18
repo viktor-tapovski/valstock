@@ -1,0 +1,33 @@
+@import '../../../styles/variables';
+
+.album-image {
+    &-tile {
+        display: flex;
+        overflow: hidden;
+        width: 220px;
+        height: 220px;
+        margin: auto;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        &:hover {
+            .album-image-remove-button {
+                display: block;
+            }
+        }
+    }
+
+    &-remove-button {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        border: none;
+        background: $color-orange;
+        color: $color-white;
+        font-weight: $font-semi-bold;
+        font-size: $font-size-14;
+        height: $base-size-x4;
+        font-family: $font;
+        display: none;
+    }
+}

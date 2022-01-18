@@ -1,0 +1,8 @@
+<article class="album-image-tile">
+    <picture>
+        <source type="image/jpeg" [srcset]="image.url[0]" />
+        <source type="image/webp" [srcset]="image.url[1]" />
+        <img [src]="image.url[0]" alt="" alt="No image to display" loading="lazy" />
+    </picture>
+    <button class="album-image-remove-button" (click)="onRemoveImage.emit(image.id)">REMOVE</button>
+</article>
