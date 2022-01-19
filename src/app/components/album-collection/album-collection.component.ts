@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, SimpleChanges } from '@angular/core';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { AlbumService } from 'src/app/services/album.service';
-import { Album } from 'src/app/shared/interfaces';
+import { Album, Image } from 'src/app/shared/interfaces';
 
 @Component({
     selector: 'val-album-collection',
@@ -9,10 +9,10 @@ import { Album } from 'src/app/shared/interfaces';
     styleUrls: ['./album-collection.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AlbumCollectionComponent {
+export class AlbumCollectionComponent implements OnInit {
     @Input() album: Album;
 
-    constructor(private router: Router, private albumService: AlbumService, private changeDetectorRef: ChangeDetectorRef) {}
+    constructor(private router: Router, private albumService: AlbumService, private activatedRoute: ActivatedRoute) {}
 
     get albumTitle(): string {
         return this.album?.name;
@@ -24,9 +24,23 @@ export class AlbumCollectionComponent {
         return date.toLocaleDateString('en-us', options as any);
     }
 
+    get hasImagesInCollection(): boolean {
+        return Boolean(this.album?.images.length);
+    }
+
+    get images(): Image[] {
+        return this.album?.images;
+    }
+
+    ngOnInit(): void {
+        this.activatedRoute.params.subscribe((params) => {
+            console.log(params);
+        });
+    }
+
     removeFromCollection(imageId: string): void {
         this.albumService.removeFromAlbum(this.album.id, imageId);
-        this.changeDetectorRef.markForCheck();
+        window.location.reload();
     }
 
     back(): void {
@@ -34,4 +48,8 @@ export class AlbumCollectionComponent {
     }
 
     save(): void {}
+
+    trackByImageId(index: number, image: Image): string {
+        return image.id;
+    }
 }

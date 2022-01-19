@@ -58,6 +58,15 @@
     }
 }
 
+.no-images {
+    font-weight: bold;
+    color: $color-black;
+    text-align: center;
+    margin: 160px 60px;
+    font-size: $font-size-32;
+    line-height: $base-size-x6;
+}
+
 .button-light {
     background-color: $color-white;
     color: $color-black;

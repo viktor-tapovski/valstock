@@ -1,74 +1,78 @@
 @import '../../../styles/variables';
 
 .header {
-  &-wrapper {
-    background-color: $color-black;
-    display: flex;
-    margin-bottom: 36px;
-    height: 60px;
-    width: 100%;
-  }
-  &-inner {
-    margin: auto;
-    max-width: 1300px;
-    padding: 0 30px;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-  }
-  &-logo {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  &-albums-button {
-    background-color: transparent;
-    border: 2px solid white;
-    color: $color-white;
-    font-family: $font;
-    font-weight: $font-bold;
-    padding: 5px;
-    width: 140px;
-  }
-  &-dropdown {
-    position: relative;
-    &-menu {
-      position: absolute;
-      display: block;
-      width: 100%;
-      height: auto;
-      background: $color-white;
-      border: 2px solid $color-black;
-      margin-top: 20px;
-      z-index: 9999;
-      &[hidden] {
-        display: none;
-      }
+    &-wrapper {
+        background-color: $color-black;
+        display: flex;
+        margin-bottom: 36px;
+        height: 60px;
+        width: 100%;
     }
-  }
-  &-logout-button {
-    @extend .header-albums-button;
-    margin-left: 16px;
-  }
-  &-controls {
-    display: flex;
-    justify-content: flex-end;
-    column-gap: $base-size-x3;
-  }
+    &-inner {
+        margin: auto;
+        max-width: 1300px;
+        padding: 0 30px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+    &-logo {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    &-albums-button {
+        background-color: transparent;
+        border: 2px solid $color-white;
+        color: $color-white;
+        font-family: $font;
+        font-weight: $font-bold;
+        padding: 5px;
+        width: 140px;
+        transition: background-color 0.25s ease;
+        &:hover {
+            background-color: $color-white;
+            color: $color-black;
+        }
+    }
+    &-dropdown {
+        position: relative;
+        &-menu {
+            position: absolute;
+            display: block;
+            width: 100%;
+            height: auto;
+            background: $color-white;
+            border: 2px solid $color-black;
+            margin-top: 20px;
+            z-index: 9999;
+            &[hidden] {
+                display: none;
+            }
+        }
+    }
+    &-controls {
+        display: flex;
+        justify-content: flex-end;
+        column-gap: $base-size-x3;
+    }
 }
 .album-list {
-  row-gap: 10px;
-  display: flex;
-  padding: $base-size-x3 0;
-  flex-direction: column;
+    row-gap: 10px;
+    display: flex;
+    padding: $base-size-x3 0;
+    flex-direction: column;
 }
 .album-name {
-  text-align: center;
-  padding: 10px;
-  color: $color-grey;
-  &:hover {
-    color: $color-black;
-    cursor: pointer;
-  }
+    text-align: center;
+    padding: 10px;
+    color: $color-grey;
+    &.active {
+        color: $color-black;
+    }
+    &:hover {
+        color: $color-black;
+        cursor: pointer;
+    }
 }

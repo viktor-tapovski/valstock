@@ -1,13 +1,18 @@
 <div class="album-collection-container">
-    <section class="album-collection-identity">
-        <h1 class="album-collection-title">{{ albumTitle }}</h1>
-        <span class="album-collection-created">Date created: {{ albumDateCreation }}</span>
-    </section>
-    <section class="album-collection-grid">
-        <val-album-tile *ngFor="let image of album?.images" [image]="image" (onRemoveImage)="removeFromCollection($event)"></val-album-tile>
-    </section>
+    <ng-container *ngIf="hasImagesInCollection; else showNoImagesSection">
+        <section class="album-collection-identity">
+            <h1 class="album-collection-title">{{ albumTitle }}</h1>
+            <span class="album-collection-created">Date created: {{ albumDateCreation }}</span>
+        </section>
+        <section class="album-collection-grid">
+            <val-album-tile *ngFor="let image of images; trackBy: trackByImageId" [image]="image" (onRemoveImage)="removeFromCollection($event)"></val-album-tile>
+        </section>
+    </ng-container>
+    <ng-template #showNoImagesSection>
+        <h1 class="no-images">Looks like you don't have any images in this album :(</h1>
+    </ng-template>
     <section class="album-collection-controls">
         <button type="submit" class="button-light" (click)="back()">GO BACK</button>
-        <button type="submit" class="button-dark" (click)="save()">SAVE</button>
+        <button *ngIf="hasImagesInCollection" type="submit" class="button-dark" (click)="save()">SAVE</button>
     </section>
 </div>

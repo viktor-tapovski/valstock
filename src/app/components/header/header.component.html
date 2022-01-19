@@ -9,7 +9,7 @@
                     <button class="header-albums-button" (click)="toggleDropdown()">MY ALBUMS</button>
                     <div class="header-dropdown-menu" [hidden]="!dropdownVisible">
                         <ul #dropdownList class="album-list">
-                            <li class="album-name" *ngFor="let album of albums | filter; trackBy: trackByAlbum" (click)="navigateToAlbum(album.id)">
+                            <li class="album-name" [class.active]="isRouteActive(album.id)" *ngFor="let album of albums | filter; trackBy: trackByAlbum" (click)="navigateToAlbum(album.id)">
                                 {{ album.name }}
                             </li>
                         </ul>

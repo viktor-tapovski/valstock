@@ -1,5 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { AlbumCollectionComponent } from './components/album-collection/album-collection.component';
+import { ImageDetailComponent } from './components/image-detail/image-detail.component';
 import { LoginComponent } from './components/login/login.component';
 import { AuthGuard } from './guards/auth.guard';
 import { AlbumPageComponent } from './pages/album-page/album-page.component';
@@ -12,23 +14,17 @@ const routes: Routes = [
     {
         path: 'image-detail',
         component: ImageDetailPageComponent,
-        children: [{ path: ':id', component: ImageDetailPageComponent }],
+        children: [{ path: ':id', component: ImageDetailComponent }],
     },
     {
         path: 'album',
         component: AlbumPageComponent,
-        children: [{ path: ':id', component: AlbumPageComponent }],
+        children: [{ path: ':id', component: AlbumCollectionComponent }],
     },
 ];
 
 @NgModule({
-    imports: [
-        RouterModule.forRoot(routes, {
-            initialNavigation: 'disabled',
-            relativeLinkResolution: 'legacy',
-            onSameUrlNavigation: 'reload',
-        }),
-    ],
+    imports: [RouterModule.forRoot(routes)],
     exports: [RouterModule],
 })
 export class AppRoutingModule {}

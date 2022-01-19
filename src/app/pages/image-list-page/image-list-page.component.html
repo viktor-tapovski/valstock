@@ -1,11 +1,7 @@
 <div class="image-list-page-container">
-  <div class="image-list-page-grid">
-    <val-image-tile
-      *ngFor="let image of images; trackBy: trackByImage"
-      [image]="image"
-      (onAddToAlbum)="addToAlbum($event)">
-    </val-image-tile>
-  </div>
+    <div class="image-list-page-grid">
+        <val-image-tile *ngFor="let image of images; trackBy: trackByImage" [image]="image" (onAddToAlbum)="addToAlbum($event)"> </val-image-tile>
+    </div>
 </div>
 
 <ng-template #modal></ng-template>
