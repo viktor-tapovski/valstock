@@ -29,7 +29,7 @@ export class AlbumService {
         if (!hasDuplicates) {
             album.images.push(image);
             localStorage.setItem(albumId, JSON.stringify(album));
-            this.notificationService.showNotificationMessage('Image added to existing album!', NotificationType.Success);
+            this.notificationService.showNotificationMessage(`Image added to your album: ${album.name}`, NotificationType.Success);
         } else {
             this.notificationService.showNotificationMessage('Image already in album!', NotificationType.Warning);
         }
