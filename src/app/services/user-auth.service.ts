@@ -1,5 +1,6 @@
-import { Injectable, RendererFactory2 } from '@angular/core';
+import { Injectable, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
+import { NotificationService, NotificationType } from './notification.service';
 
 export interface LoginAuth {
     username: string;
@@ -7,30 +8,36 @@ export interface LoginAuth {
 }
 
 @Injectable()
-export class UserAuthService {
+export class UserAuthService implements OnDestroy {
     private timeoutInMiliseconds = 180000;
     private timeoutId: number;
 
-    constructor(private router: Router, private rendererFactory: RendererFactory2) {
+    constructor(private router: Router, private notificationService: NotificationService) {
         this.initializeEventListener();
+    }
+
+    ngOnDestroy(): void {
+        this.resetTimeout();
     }
 
     login(tokenValue: string): void {
         sessionStorage.setItem('isLoggedIn', 'true');
         sessionStorage.setItem('token', tokenValue);
         this.router.navigate(['']);
+        this.notificationService.showNotificationMessage('You are logged in', NotificationType.Success);
     }
 
     logout(): void {
         sessionStorage.setItem('isLoggedIn', 'false');
         sessionStorage.removeItem('token');
         this.router.navigate(['/login']);
+        this.notificationService.showNotificationMessage('You have been logged out', NotificationType.Warning);
     }
 
     initializeEventListener(): void {
         const activityEvents = ['mousedown', 'mousemove', 'keydown', 'scroll', 'touchstart', 'keypress', 'touchmove'];
         activityEvents.forEach((eventName) => {
-            document.addEventListener(eventName, this.resetTimeout, false);
+            document.addEventListener(eventName, () => {}, false);
         });
         this.startTimeout();
     }
@@ -44,10 +51,8 @@ export class UserAuthService {
     }
 
     resetTimeout(): void {
-        if (this.timeoutId) {
-            window.clearTimeout(this.timeoutId);
-            this.initializeEventListener();
-        }
+        window.clearTimeout(this.timeoutId);
+        this.initializeEventListener();
     }
 
     get isUserLoggedIn(): boolean {

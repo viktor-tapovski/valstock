@@ -1,9 +1,10 @@
 <val-header [isLoggedIn]="isUserLoggedIn" (onLogout)="logout()"></val-header>
 <ng-container *ngIf="!isUserLoggedIn; else showUserLoggedInView">
-  <val-login-page></val-login-page>
+    <val-login-page></val-login-page>
 </ng-container>
 <ng-template #showUserLoggedInView>
-  <val-image-list-page *ngIf="isHomePage"></val-image-list-page>
-  <val-image-detail-page *ngIf="isImageDetailPage"></val-image-detail-page>
-  <val-album-page *ngIf="isAlbumPage"></val-album-page>
+    <val-image-list-page *ngIf="isHomePage"></val-image-list-page>
+    <val-image-detail-page *ngIf="isImageDetailPage"></val-image-detail-page>
+    <val-album-page *ngIf="isAlbumPage"></val-album-page>
 </ng-template>
+<val-notification-message></val-notification-message>

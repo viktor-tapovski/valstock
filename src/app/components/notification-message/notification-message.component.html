@@ -1,3 +1,3 @@
-<div [class.visible]="!!messageText" class="message-container">
-  <p class="message-text">{{ messageText }}</p>
+<div *ngIf="showMessageText" [class.visible]="notificationText" class="message-container" [ngClass]="'message-' + notificationType">
+    <p class="message-text">{{ notificationText }}</p>
 </div>
