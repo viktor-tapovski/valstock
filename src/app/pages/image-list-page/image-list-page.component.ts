@@ -6,40 +6,37 @@ import { ImageListService } from 'src/app/services/image-list.service';
 import { Image } from '../../shared/interfaces';
 
 @Component({
-  selector: 'val-image-list-page',
-  templateUrl: './image-list-page.component.html',
-  styleUrls: ['./image-list-page.component.scss']
+    selector: 'val-image-list-page',
+    templateUrl: './image-list-page.component.html',
+    styleUrls: ['./image-list-page.component.scss'],
 })
 export class ImageListPageComponent implements AfterViewInit, OnDestroy {
-  images: Image[];
-  private modalRef: ComponentRef<ModalComponent>;
-  private subscription: Subscription = new Subscription;
+    images: Image[];
+    private modalRef: ComponentRef<ModalComponent>;
+    private subscription: Subscription = new Subscription();
 
-  @ViewChild('modal', { read: ViewContainerRef }) modal!: ViewContainerRef;
+    @ViewChild('modal', { read: ViewContainerRef }) modal!: ViewContainerRef;
 
-  constructor(private imageListService: ImageListService, private componentFactoryResolver: ComponentFactoryResolver) { }
+    constructor(private imageListService: ImageListService, private componentFactoryResolver: ComponentFactoryResolver) {}
 
-  async ngAfterViewInit(): Promise<void> {
-    await this.imageListService.getImageListUrls(1, 30).then(data => this.images = data);
-  }
+    async ngAfterViewInit(): Promise<void> {
+        await this.imageListService.getImageListUrls(1, 30).then((data) => (this.images = data));
+    }
 
-  ngOnDestroy(): void {
-      this.subscription.unsubscribe();
-  }
+    ngOnDestroy(): void {
+        this.subscription.unsubscribe();
+    }
 
-  addToAlbum(image: Image): void {
-    const dynamicComponentFactory = this.componentFactoryResolver.resolveComponentFactory(ModalComponent);
-    this.modalRef = this.modal.createComponent(dynamicComponentFactory);
-    this.modalRef.instance.image = image;
-    const modalSubscription = this.modalRef.instance.close
-      .pipe(tap(() => this.modalRef.destroy()))
-      .subscribe();
+    addToAlbum(image: Image): void {
+        const dynamicComponentFactory = this.componentFactoryResolver.resolveComponentFactory(ModalComponent);
+        this.modalRef = this.modal.createComponent(dynamicComponentFactory);
+        this.modalRef.instance.image = image;
+        const modalSubscription = this.modalRef.instance.close.pipe(tap(() => this.modalRef.destroy())).subscribe();
 
-    this.subscription.add(modalSubscription);
-  }
+        this.subscription.add(modalSubscription);
+    }
 
-  trackByImage(index: number, image: Image): string {
-    return image.id;
-  }
-
+    trackByImage(index: number, image: Image): string {
+        return image.id;
+    }
 }
