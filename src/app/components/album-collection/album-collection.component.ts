@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, SimpleChanges } from '@angular/core';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { NavigationStart, Router, RouterEvent } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { AlbumService } from 'src/app/services/album.service';
 import { Album, Image } from 'src/app/shared/interfaces';
 
@@ -12,7 +13,7 @@ import { Album, Image } from 'src/app/shared/interfaces';
 export class AlbumCollectionComponent implements OnInit {
     @Input() album: Album;
 
-    constructor(private router: Router, private albumService: AlbumService, private activatedRoute: ActivatedRoute) {}
+    constructor(private router: Router, private albumService: AlbumService, private changeDetectorRef: ChangeDetectorRef) {}
 
     get albumTitle(): string {
         return this.album?.name;
@@ -33,8 +34,10 @@ export class AlbumCollectionComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.activatedRoute.params.subscribe((params) => {
-            console.log(params);
+        this.router.events.pipe(filter((event) => event instanceof NavigationStart)).subscribe((event: RouterEvent) => {
+            const albumId = event.url.slice(7);
+            this.album = this.albumService.getExistingAlbum(albumId);
+            this.changeDetectorRef.detectChanges();
         });
     }
 
