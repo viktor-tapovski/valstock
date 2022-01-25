@@ -1,27 +1,27 @@
 <div class="image-detail-container">
-  <div class="top-section">
-    <button type="button" class="ghost-button" (click)="addToAlbum()">Add To Album +</button>
-    <div class="image-size-dropdown">
-        <button type="button" class="filled-button" (click)="toggleDropdown()">Download</button>
-        <ul #dropdownList [hidden]="!dropdownVisible" class="image-size-list">
-          <li class="image-size-item" *ngFor="let size of sizes; trackBy: trackBySize" (click)="downloadImage(size)">
-            <a class="image-download-link" [href]="size.downloadUrl" download target="_blank" (click)="toggleDropdown()">
-              <span class="image-size-title">{{size.title}}</span>
-              <span class="image-size-resolution"></span>{{size.resolution}}
-            </a>
-          </li>
-        </ul>
-      </div>
-  </div>
-  <div class="middle-section">
-    <img class="middle-section-image" [src]="imageDetail?.download_url" />
-  </div>
-  <div class="bottom-section">
-    <span class="description">Uploaded By</span>
-    <h2 class="author">{{imageDetail?.author}}</h2>
-    <span class="date-uploaded">29th November 2021</span>
-    <a routerLink="" type="button" class="ghost-button" (click)="goBack()">Go Back</a>
-  </div>
+    <div class="top-section">
+        <button type="button" class="ghost-button" (click)="addToAlbum()">Add To Album +</button>
+        <div class="image-size-dropdown">
+            <button type="button" class="filled-button" (click)="toggleDropdown()">Download</button>
+            <ul #dropdownList [hidden]="!dropdownVisible" class="image-size-list">
+                <li class="image-size-item" *ngFor="let size of sizes; trackBy: trackBySize" (click)="downloadImage(size)">
+                    <a class="image-download-link" [href]="size.downloadUrl" download target="_blank" (click)="toggleDropdown()">
+                        <span class="image-size-title">{{ size.title }}</span>
+                        <span class="image-size-resolution"></span>{{ size.resolution }}
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="middle-section">
+        <img class="middle-section-image" [src]="imageDetail?.download_url" loading="lazy" />
+    </div>
+    <div class="bottom-section">
+        <span class="description">Uploaded By</span>
+        <h2 class="author">{{ imageDetail?.author }}</h2>
+        <span class="date-uploaded">29th November 2021</span>
+        <a routerLink="" type="button" class="ghost-button" (click)="goBack()">Go Back</a>
+    </div>
 </div>
 
 <!-- <val-notification-message *ngIf="!!messageText" [messageText]="messageText"></val-notification-message> -->

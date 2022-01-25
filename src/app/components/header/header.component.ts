@@ -18,7 +18,7 @@ export class HeaderComponent {
 
     @ViewChild('dropdownList', { static: true }) dropdownList: ElementRef;
 
-    constructor(private albumService: AlbumService, private router: Router, private activatedRoute: ActivatedRoute) {}
+    constructor(private albumService: AlbumService, private router: Router) {}
 
     get albums(): Album[] {
         return this.albumService.getAllAlbums();
@@ -38,7 +38,7 @@ export class HeaderComponent {
 
     navigateToAlbum(albumId: string): void {
         this.dropdownVisible = false;
-        this.router.navigateByUrl(`/album/${albumId}`).then(() => window.location.reload());
+        this.router.navigateByUrl(`/album/${albumId}`);
     }
 
     logout(): void {

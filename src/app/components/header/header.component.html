@@ -3,6 +3,12 @@
         <a href="/" class="header-logo">
             <img src="assets/logo.png" alt="valstock" />
         </a>
+        <div class="hamburger-menu">
+            <input class="menu-toggle" type="checkbox" />
+            <label class="menu-btn" for="menu-toggle">
+                <span></span>
+            </label>
+        </div>
         <div class="header-controls">
             <div [hidden]="!isLoggedIn" class="header-dropdown">
                 <ng-container *ngIf="albums.length">

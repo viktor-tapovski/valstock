@@ -1,5 +1,12 @@
 @import '../../../styles/variables';
 
+:host {
+    display: inline-block;
+    margin-bottom: $base-size-x4;
+    width: 100%;
+    overflow: hidden;
+}
+
 .image-tile {
     &-container {
         align-items: center;
@@ -13,12 +20,17 @@
                 display: block;
             }
         }
+
+        picture,
+        img {
+            width: 100%;
+        }
     }
 
     &-button {
         background-color: $color-black;
         border: none;
-        bottom: 0;
+        bottom: 2px;
         color: $color-white;
         display: none;
         font-family: $font;
