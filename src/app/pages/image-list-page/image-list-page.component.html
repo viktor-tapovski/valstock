@@ -3,5 +3,8 @@
         <val-image-tile *ngFor="let image of images; trackBy: trackByImage" [image]="image" (onAddToAlbum)="addToAlbum($event)"> </val-image-tile>
     </div>
 </div>
+<div class="load-more-section">
+    <button type="submit" class="load-more-button" (click)="loadMore()">LOAD MORE</button>
+</div>
 
 <ng-template #modal></ng-template>

@@ -39,6 +39,15 @@ export class ImageListPageComponent implements AfterViewInit, OnDestroy {
         this.subscription.add(modalSubscription);
     }
 
+    async loadMore(): Promise<void> {
+        let pageNumber = 1;
+        const imagesPerPage = 30;
+        await this.imageListService
+            .getImageListUrls(pageNumber++, imagesPerPage * pageNumber)
+            .toPromise()
+            .then((data) => (this.images = [...this.images, ...data]));
+    }
+
     trackByImage(index: number, image: Image): string {
         return image.id;
     }

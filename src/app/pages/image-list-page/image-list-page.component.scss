@@ -26,3 +26,31 @@
         }
     }
 }
+
+.load-more {
+    &-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: $base-size-x4 0 $base-size-x5 * 2;
+        width: 100%;
+    }
+    &-button {
+        background-color: $color-white;
+        border: 2px solid $color-black;
+        color: $color-black;
+        display: block;
+        font-family: $font;
+        font-size: $font-size-14;
+        font-weight: $font-bold;
+        padding: 4px 15px;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all ease 0.25s;
+        &:hover {
+            background-color: $color-black;
+            color: $color-white;
+            cursor: pointer;
+        }
+    }
+}
