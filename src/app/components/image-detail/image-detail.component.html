@@ -4,8 +4,8 @@
         <div class="image-size-dropdown">
             <button type="button" class="filled-button" (click)="toggleDropdown()">Download</button>
             <ul #dropdownList [hidden]="!dropdownVisible" class="image-size-list">
-                <li class="image-size-item" *ngFor="let size of sizes; trackBy: trackBySize" (click)="downloadImage(size)">
-                    <a class="image-download-link" [href]="size.downloadUrl" download target="_blank" (click)="toggleDropdown()">
+                <li class="image-size-item" *ngFor="let size of sizes; trackBy: trackBySize">
+                    <a class="image-download-link" [href]="size.downloadUrl" [download]="size.downloadUrl" target="_blank" (click)="toggleDropdown()">
                         <span class="image-size-title">{{ size.title }}</span>
                         <span class="image-size-resolution"></span>{{ size.resolution }}
                     </a>
@@ -23,7 +23,5 @@
         <a routerLink="" type="button" class="ghost-button" (click)="goBack()">Go Back</a>
     </div>
 </div>
-
-<!-- <val-notification-message *ngIf="!!messageText" [messageText]="messageText"></val-notification-message> -->
 
 <ng-template #modal></ng-template>

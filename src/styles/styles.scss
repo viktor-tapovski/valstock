@@ -101,10 +101,15 @@ nav,
 section {
     display: block;
 }
+html {
+    min-height: 100%;
+    overflow-x: hidden;
+}
 body {
     line-height: 1;
     font-family: 'Lexend Deca', sans-serif;
     overflow-x: hidden;
+    min-height: 100vh;
 }
 button:hover {
     cursor: pointer;
@@ -130,4 +135,15 @@ table {
 }
 input:focus::placeholder {
     content-visibility: hidden;
+}
+app-root {
+    display: flex;
+    flex-flow: column;
+    height: 100vh;
+    justify-content: space-between;
+}
+val-login-page {
+    height: 100%;
+    display: flex;
+    flex-flow: column;
 }

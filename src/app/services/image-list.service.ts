@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { shareReplay } from 'rxjs/operators';
+import { Observable } from 'rxjs';
+import { shareReplay, map } from 'rxjs/operators';
 import { ImageDetail, Image } from '../shared/interfaces';
 
 @Injectable({
@@ -11,23 +12,21 @@ export class ImageListService {
 
     constructor(private http: HttpClient) {}
 
-    getImageListUrls(page = 1, perPage = 20): Promise<Image[]> {
+    getImageListUrls(page = 1, perPage = 20): Observable<Image[]> {
         const urlEndpoint = `https://picsum.photos/v2/list/?page=${page}&limit=${perPage}`;
-        return this.http
-            .get<ImageDetail[]>(urlEndpoint)
-            .pipe(shareReplay(1))
-            .toPromise()
-            .then((res) => {
+        return this.http.get<ImageDetail[]>(urlEndpoint).pipe(
+            shareReplay({ bufferSize: 1, refCount: true }),
+            map((res) => {
                 return res.map((image) => {
                     const randomHeight = Math.floor(Math.random() * (500 - 250 + 1) + 250).toString();
                     const imageUrl = image.download_url.replace(String(image.width), '416').replace(String(image.height), randomHeight);
                     return {
                         id: image.id,
                         url: [String(`${imageUrl}.jpg`), String(`${imageUrl}.webp`)],
-                    };
+                    } as Image;
                 });
             })
-            .catch((err) => err);
+        ) as Observable<Image[]>;
     }
 
     getImageDetail(id: string): Promise<ImageDetail> {
@@ -35,7 +34,7 @@ export class ImageListService {
         return this.http
             .get<ImageDetail>(urlEndpoint)
             .toPromise()
-            .then((res) => (this._imageDetail = res))
+            .then((res) => res)
             .catch((err) => err);
     }
 

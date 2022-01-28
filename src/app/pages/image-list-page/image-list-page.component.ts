@@ -20,7 +20,10 @@ export class ImageListPageComponent implements AfterViewInit, OnDestroy {
     constructor(private imageListService: ImageListService, private componentFactoryResolver: ComponentFactoryResolver) {}
 
     async ngAfterViewInit(): Promise<void> {
-        await this.imageListService.getImageListUrls(1, 30).then((data) => (this.images = data));
+        await this.imageListService
+            .getImageListUrls(1, 30)
+            .toPromise()
+            .then((data) => (this.images = data));
     }
 
     ngOnDestroy(): void {

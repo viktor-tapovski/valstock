@@ -1,24 +1,24 @@
 <div class="login-form-container">
-  <div class="login-form-caption">
-    <h1 class="login-form-title">Join our stock community!</h1>
-    <p class="login-form-subtitle">Download free photos and videos powered by the best photographers.</p>
-  </div>
+    <div class="login-form-caption">
+        <h1 class="login-form-title">Join our stock community!</h1>
+        <p class="login-form-subtitle">Download free photos and videos powered by the best photographers.</p>
+    </div>
 
-  <form [formGroup]="loginForm" class="login-form-wrapper">
-    <div class="login-form-group">
-      <label for="username">Username</label>
-      <input class="input-field" [class.input-field-error]="usernameError" type="text" formControlName="username" placeholder="Enter username here..."/>
-      <div class="input-field-error--message" *ngIf="usernameError">
-        {{usernameError}}
-      </div>
-    </div>
-    <div class="login-form-group">
-      <label for="password">Password</label>
-      <input class="input-field" [class.input-field-error]="passwordError" type="password" formControlName="password" placeholder="Enter password here..."/>
-      <div class="input-field-error--message" *ngIf="passwordError">
-        {{passwordError}}
-      </div>
-    </div>
-    <button class="login-button" type="submit" (click)="login()">Login</button>
-  </form>
+    <form [formGroup]="loginForm" class="login-form-wrapper">
+        <div class="login-form-group">
+            <label for="username">Username</label>
+            <input class="input-field" [class.input-field-error]="usernameError" type="text" formControlName="username" placeholder="Enter username here..." />
+            <div class="input-field-error--message" *ngIf="usernameError">
+                {{ usernameError }}
+            </div>
+        </div>
+        <div class="login-form-group">
+            <label for="password">Password</label>
+            <input class="input-field" [class.input-field-error]="passwordError" type="password" formControlName="password" placeholder="Enter password here..." />
+            <div class="input-field-error--message" *ngIf="passwordError">
+                {{ passwordError }}
+            </div>
+        </div>
+        <button class="login-button" type="submit" (click)="login()">Login</button>
+    </form>
 </div>
