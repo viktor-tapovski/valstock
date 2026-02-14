@@ -18,6 +18,8 @@ export class AuthGuard implements CanActivate {
   }
 
   get isLoggedIn(): boolean {
-    return Boolean(sessionStorage.getItem('isLoggedIn'));
+    const loginStatus = sessionStorage.getItem('isLoggedIn');
+    // Check for explicit 'true' value to prevent bypassing with any truthy value
+    return loginStatus === 'true';
   }
 }

@@ -23,10 +23,13 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 
 ## Login credentials
 
-For testing purposes login with the following credentials:
+**SECURITY NOTICE**: This is a demo application. In production environments:
+- Never hardcode credentials in code or documentation
+- Implement proper server-side authentication with password hashing
+- Use secure token management (e.g., JWT)
+- Follow OWASP authentication best practices
 
-- username: `admin`
-- password: `admin@123`
+For testing purposes, the application currently accepts any valid username and password input (demo mode only).
 
 ## Further help
 
