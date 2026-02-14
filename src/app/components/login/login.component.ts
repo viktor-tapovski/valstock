@@ -36,11 +36,12 @@ export class LoginComponent implements OnInit {
         // Client-side credential validation is insecure and should never be used.
         // This is a demo application - implement proper backend authentication.
         
-        if (this.formControl.username.valid && this.formControl.password.valid) {
-            // For demo purposes only - replace with actual API authentication
-            this.message = 'Login successful';
-            this.authService.login(this.formControl.username.value);
-        }
+        // Reset error messages
+        this.usernameError = '';
+        this.passwordError = '';
+        
+        // Validate form fields
+        let isValid = true;
         
         if (!this.formControl.username.valid) {
             this.formControl.username.setErrors({ empty: true });
@@ -49,7 +50,9 @@ export class LoginComponent implements OnInit {
             } else {
                 this.usernameError = 'There is something wrong!';
             }
+            isValid = false;
         }
+        
         if (!this.formControl.password.valid) {
             this.formControl.password.setErrors({ empty: true });
             if (this.formControl.password.value.length === 0) {
@@ -57,6 +60,14 @@ export class LoginComponent implements OnInit {
             } else {
                 this.passwordError = 'There is something wrong!';
             }
+            isValid = false;
+        }
+        
+        // If form is valid, proceed with demo login
+        if (isValid) {
+            // For demo purposes only - replace with actual API authentication
+            this.message = 'Login successful';
+            this.authService.login(this.formControl.username.value);
         }
     }
 

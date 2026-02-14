@@ -57,7 +57,7 @@ export class UserAuthService implements OnDestroy {
 
     get isUserLoggedIn(): boolean {
         const loginStatus = sessionStorage.getItem('isLoggedIn');
-        if (loginStatus === null || loginStatus === undefined) {
+        if (loginStatus === null) {
             return false;
         }
         try {
