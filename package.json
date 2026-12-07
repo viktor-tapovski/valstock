@@ -49,6 +49,17 @@
   },
   "overrides": {
     "vite": "~7.3.2",
-    "immutable": "5.1.8"
+    "immutable": "5.1.8",
+    "tar": "8.0.2",
+    "@angular-devkit/build-angular": {
+      "http-proxy-middleware": "3.0.11",
+      "terser": "5.51.3"
+    },
+    "websocket-driver": "0.8.3",
+    "sockjs": {
+      "uuid": "11.1.1"
+    },
+    "minimatch@^10.0.0": "11.0.10",
+    "glob@^13.0.0": "14.0.6"
   }
 }
